@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Usage Tracker Settings</title>
+    <style>
+      :root {
+        --bg: #f2f6fb;
+        --card: #ffffff;
+        --line: #d5ddea;
+        --text: #1e2633;
+        --muted: #546376;
+        --accent: #0d6f96;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .wrap {
+        max-width: 760px;
+        margin: 1rem auto;
+        padding: 0 1rem 1.5rem;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1rem;
+      }
+
+      h1 { margin-top: 0; }
+
+      p { color: var(--muted); }
+
+      form {
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      label {
+        display: grid;
+        gap: 0.3rem;
+      }
+
+      input[type="text"],
+      input[type="url"],
+      input[type="password"] {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0.65rem;
+      }
+
+      .row {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      button {
+        width: fit-content;
+        border: 0;
+        border-radius: 8px;
+        padding: 0.65rem 1rem;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .status {
+        margin-top: 0.75rem;
+        font-size: 0.9rem;
+      }
+
+      .small {
+        font-size: 0.9rem;
+      }
+
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <h1>AI Usage Tracker Settings</h1>
+        <p>
+          Extension silently tracks AI website visits and sends them to the backend.
+          End user ko koi popup ya alert nahi dikhaya jata.
+        </p>
+        <p class="small">
+          Aap optional onboarding link ke query params se auto-config bhi kar sakte ho:
+          <code>?username=...&backend=...&invite=...</code>
+        </p>
+
+        <form id="settingsForm">
+          <label>
+            Username
+            <input id="username" type="text" required />
+          </label>
+
+          <label>
+            Backend Base URL
+            <input id="backendBaseUrl" type="url" required />
+          </label>
+
+          <label>
+            Invite Token
+            <input id="inviteToken" type="password" />
+          </label>
+
+          <label>
+            Registration Status
+            <input id="registrationStatus" type="text" readonly />
+          </label>
+
+          <label class="row">
+            <input id="syncBlockPolicy" type="checkbox" />
+            Follow admin dashboard block policy
+          </label>
+
+          <label class="row">
+            <input id="manualBlockAI" type="checkbox" />
+            Block AI sites locally when admin policy sync is OFF
+          </label>
+
+          <button type="submit">Save Settings</button>
+        </form>
+
+        <div class="status" id="status"></div>
+        <p class="small">
+          Admin dashboard: <a href="http://localhost:4000/dashboard" target="_blank" rel="noopener noreferrer">http://localhost:4000/dashboard</a>
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>

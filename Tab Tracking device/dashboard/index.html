@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Usage Tracking Admin</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section id="loginCard" class="login-container">
+        <div class="login-wrapper">
+          <div class="login-header">
+            <div class="logo-icon">📊</div>
+            <h1>Admin Dashboard</h1>
+            <p class="subtitle">Track AI website usage in real-time</p>
+          </div>
+          <form id="loginForm" class="login-form">
+            <div class="form-group">
+              <label for="username">Username</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input id="username" name="username" type="text" value="admin"
+                  placeholder="Enter username" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔐</span>
+                <input id="password" name="password" type="password"
+                  value="admin123" placeholder="Enter password" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-large">Login to
+              Dashboard</button>
+          </form>
+          <p id="loginError" class="error hidden"></p>
+        </div>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <div class="header-bar">
+          <div class="header-content">
+            <h2>📊 AI Usage Dashboard</h2>
+            <p class="subtitle">Real-time monitoring and management</p>
+          </div>
+          <div class="header-actions">
+            <span id="sessionUser" class="user-badge"></span>
+            <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <p class="stat-label">Total AI Visits</p>
+            <h3 id="totalCount" class="stat-value">0</h3>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <p class="stat-label">Unique Users</p>
+            <h3 id="uniqueUsers" class="stat-value">0</h3>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🟢</div>
+            <p class="stat-label">Users Online</p>
+            <h3 id="onlineUsers" class="stat-value">0</h3>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🤖</div>
+            <p class="stat-label">Users Using AI</p>
+            <h3 id="aiActiveUsers" class="stat-value">0</h3>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🚫</div>
+            <p class="stat-label">Block AI Websites</p>
+            <label class="toggle-switch">
+              <input id="blockToggle" type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+            <p id="blockLabel" class="toggle-status">Disabled</p>
+          </div>
+        </div>
+
+        <section class="card modern-card">
+          <div class="card-header">
+            <h3>🎫 Invite Generator</h3>
+            <p class="subtitle">Generate personalized onboarding tokens</p>
+          </div>
+          <form id="inviteForm" class="invite-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inviteUsername">Username</label>
+                <input id="inviteUsername" type="text"
+                  placeholder="Enter username" required />
+              </div>
+              <div class="form-group">
+                <label for="inviteTtlHours">Validity (hours)</label>
+                <input id="inviteTtlHours" type="number" min="1" max="168"
+                  value="24" required />
+              </div>
+              <button id="generateInviteBtn" type="submit"
+                class="btn btn-primary">Generate</button>
+            </div>
+          </form>
+          <div class="output-section">
+            <div class="form-group">
+              <label for="inviteQuery">Onboarding Query</label>
+              <input id="inviteQuery" type="text" readonly />
+            </div>
+            <div class="form-group">
+              <label for="inviteTokenOutput">Invite Token</label>
+              <textarea id="inviteTokenOutput" rows="3" readonly></textarea>
+            </div>
+            <button id="copyInviteTokenBtn" class="btn btn-secondary"
+              type="button">📋 Copy Token</button>
+            <p id="inviteStatus" class="status-message"></p>
+          </div>
+        </section>
+
+        <section class="card modern-card">
+          <div class="card-header">
+            <h3>📊 Per User Usage Count</h3>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Count</th>
+                </tr>
+              </thead>
+              <tbody id="usageTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card modern-card">
+          <div class="card-header">
+            <h3>🟢 All Users Live Status</h3>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>AI Usage</th>
+                  <th>Extension</th>
+                  <th>Last AI URL</th>
+                  <th>Last Seen</th>
+                </tr>
+              </thead>
+              <tbody id="presenceTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card modern-card">
+          <div class="card-header">
+            <h3>⚡ Live Alerts</h3>
+          </div>
+          <ul id="alertsList" class="alerts"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
